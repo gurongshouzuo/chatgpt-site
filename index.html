@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>ChatGPT 图文登录教程</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #edf2ee;
+    color: #16211c;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    padding-bottom: calc(64px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  a { color: #0b7a5c; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 20px 8px; }
+  h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.2; margin: 8px 0 22px; letter-spacing: .01em; }
+  .service { font-size: clamp(19px, 3.4vw, 24px); font-weight: 700; margin: 0 0 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  .service .qq { color: #0b7a5c; font-variant-numeric: tabular-nums; }
+  .copy-btn {
+    min-height: 36px; padding: 4px 14px; border: 1px solid #b9d4c7; background: #fff; color: #0b7a5c;
+    border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .copy-btn:active { background: #e2efe8; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 34px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 14px 26px;
+    border-radius: 14px; font-size: 19px; text-decoration: none; font-weight: 500;
+  }
+  .btn-green { background: #0b7a5c; color: #fff; }
+  .btn-green:active { background: #09634a; }
+  .btn-light { background: #dde8df; color: #16211c; }
+  .btn-light:active { background: #cddccf; }
+  .warn {
+    background: #fdf3dd; border-left: 5px solid #c98a12; border-radius: 6px;
+    padding: 22px 26px; margin-bottom: 30px; color: #c81e1e; font-weight: 700;
+    font-size: clamp(18px, 3.4vw, 22px); line-height: 1.55;
+  }
+  .warn p { margin: 6px 0; }
+  .warn .x { font-weight: 900; margin-right: 6px; }
+  .warn .qq { font-variant-numeric: tabular-nums; }
+  .card {
+    background: #fff; border: 1px solid #dfe7e0; border-radius: 18px;
+    padding: 30px 32px; margin-bottom: 26px; scroll-margin-top: 16px;
+  }
+  .card h2 { font-size: clamp(24px, 4.6vw, 31px); margin: 0 0 16px; line-height: 1.3; }
+  .card h3 { font-size: clamp(19px, 3.8vw, 22px); margin: 30px 0 10px; }
+  .card h3:first-of-type { margin-top: 18px; }
+  .card p { margin: 10px 0; }
+  .card ol { margin: 8px 0; padding-left: 1.5em; }
+  .card ol li { margin: 8px 0; }
+  .red { color: #c81e1e; font-weight: 700; }
+  .note-yellow {
+    background: #fdf3dd; border-left: 5px solid #c98a12; border-radius: 6px;
+    padding: 16px 20px; margin: 18px 0; font-weight: 700;
+  }
+  .format-box { background: #eef3ee; border-radius: 12px; padding: 18px 20px; margin-top: 18px; font-size: 18px; word-break: break-all; }
+  .nav-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 26px; }
+  .nav-grid a {
+    background: #fff; border: 1px solid #dfe7e0; border-radius: 14px; padding: 16px 18px;
+    color: #0b7a5c; font-weight: 700; text-decoration: none; font-size: 17px; min-height: 56px;
+    display: flex; align-items: center;
+  }
+  .nav-grid a:active { background: #e2efe8; }
+  .dl-links a { display: inline-block; padding: 6px 0; min-height: 36px; }
+
+  /* ---- 原创界面示意图 ---- */
+  .mock {
+    border: 1px solid #dde3dd; border-radius: 14px; margin: 20px auto 6px; max-width: 640px;
+    overflow: hidden; background: #f7f8f7; position: relative;
+  }
+  .mock figcaption, .mock-cap { text-align: center; color: #c81e1e; font-weight: 700; font-size: 19px; padding: 12px 10px 16px; background: #fff; }
+  .sheet { background: #fff; border-radius: 26px 26px 0 0; margin: 26px 18px 0; padding: 26px 22px 30px; box-shadow: 0 -2px 18px rgba(0,0,0,.08); position: relative; }
+  .sheet .grab { width: 44px; height: 5px; border-radius: 3px; background: #d5d5d5; margin: 0 auto 18px; }
+  .sheet h4, .panel h4 { text-align: center; font-size: 26px; margin: 0 0 10px; }
+  .sheet .sub, .panel .sub { text-align: center; color: #6b7280; font-size: 15px; margin: 0 auto 20px; max-width: 420px; }
+  .pill-btn {
+    display: block; width: 100%; min-height: 52px; border: 1px solid #d9d9d9; background: #fff; color: #16211c;
+    border-radius: 999px; font-size: 16px; text-align: center; padding: 13px 12px; margin: 10px 0; position: relative;
+  }
+  .pill-btn.black { background: #111; color: #fff; border-color: #111; font-weight: 600; }
+  .pill-btn.blue { background: linear-gradient(90deg, #2563eb, #0e9bb5); color: #fff; border: none; font-weight: 600; }
+  .field {
+    border: 1px solid #d9d9d9; border-radius: 999px; min-height: 52px; padding: 13px 20px; margin: 10px 0;
+    color: #374151; background: #fff; font-size: 16px; word-break: break-all;
+  }
+  .field.focus { border: 2px solid #3b82f6; }
+  .field .ph { color: #9ca3af; }
+  .or-line { display: flex; align-items: center; gap: 14px; color: #6b7280; font-size: 14px; margin: 16px 0 6px; }
+  .or-line::before, .or-line::after { content: ""; flex: 1; border-top: 1px solid #e5e7eb; }
+  .cross-wrap { position: relative; }
+  .cross-wrap::before, .cross-wrap::after {
+    content: ""; position: absolute; left: 8%; right: 8%; top: 50%; height: 5px; background: #e11d1d;
+    border-radius: 3px; z-index: 2; pointer-events: none;
+  }
+  .cross-wrap::before { transform: rotate(9deg); }
+  .cross-wrap::after { transform: rotate(-9deg); }
+  .highlight-tag {
+    display: block; text-align: center; background: #fbbf24; color: #c81e1e; font-weight: 800;
+    font-size: clamp(18px, 4.4vw, 24px); padding: 4px 10px; margin: 6px auto; width: fit-content; max-width: 100%;
+  }
+  .red-box { border: 2.5px solid #e11d1d !important; border-radius: 10px; }
+  .panel { background: #fff; padding: 30px 24px 34px; }
+  .panel .inner { max-width: 460px; margin: 0 auto; }
+  .resend { text-align: center; margin: 14px 0 4px; font-size: 16px; }
+  .terms { text-align: center; color: #9ca3af; font-size: 13px; margin-top: 22px; }
+  .tap-hint { color: #c81e1e; font-weight: 800; text-align: center; font-size: 17px; margin-top: 8px; }
+
+  .tool-mock { background: #f4f7fb; padding: 22px 20px 26px; }
+  .tool-mock h4 { font-size: 21px; margin: 0 0 4px; }
+  .tool-mock .tool-sub { color: #6d5bd0; font-size: 13px; margin: 0 0 16px; }
+  .key-field {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; color: #64748b;
+    word-break: break-all; margin-bottom: 16px;
+  }
+  .get-code {
+    display: inline-block; background: linear-gradient(90deg, #4f46e5, #7c3aed); color: #fff; font-weight: 700;
+    border-radius: 999px; padding: 10px 26px; font-size: 16px; margin-bottom: 20px;
+  }
+  .code-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .code-result {
+    background: #fff; border-radius: 8px; padding: 10px 16px; font-size: 20px; font-weight: 700;
+    letter-spacing: .18em; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 16px;
+  }
+  .code-result .copy-tag { color: #0b7a5c; font-size: 14px; letter-spacing: 0; font-weight: 600; }
+  .code-timer { color: #ea580c; font-size: 15px; font-weight: 600; }
+  .code-label { color: #64748b; font-size: 14px; margin: 0 0 6px; }
+
+  .cockpit { background: #e8edf2; padding: 18px 14px 22px; }
+  .cockpit .window { background: #fff; border-radius: 16px; padding: 20px 18px 24px; box-shadow: 0 4px 20px rgba(15,23,42,.10); }
+  .cockpit .win-title { font-size: 19px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .tabs { display: flex; gap: 6px; background: #eef2f6; border-radius: 12px; padding: 5px; flex-wrap: wrap; }
+  .tabs span { flex: 1 1 auto; text-align: center; padding: 9px 6px; border-radius: 9px; font-size: 14px; color: #475569; white-space: nowrap; }
+  .tabs span.on { background: linear-gradient(90deg, #2563eb, #0e9bb5); color: #fff; font-weight: 700; }
+  .auth-link-row { display: flex; gap: 10px; align-items: stretch; margin: 12px 0; }
+  .auth-link {
+    flex: 1; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px 14px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; color: #475569; word-break: break-all;
+    display: flex; align-items: center;
+  }
+  .copy-icon {
+    width: 52px; min-height: 52px; display: flex; align-items: center; justify-content: center;
+    background: #fff; border-radius: 10px; font-size: 20px; color: #334155; flex: none;
+  }
+  .step-badge {
+    display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+    background: #e11d1d; color: #fff; border-radius: 50%; font-size: 15px; font-weight: 800; vertical-align: -6px; margin-right: 6px;
+  }
+  .success-panel {
+    background: linear-gradient(160deg, #7c6bd9, #6558c9); color: #fff; text-align: center;
+    padding: 56px 20px; border-radius: 14px; margin: 20px auto 6px; max-width: 640px;
+  }
+  .success-panel .big { font-size: clamp(30px, 7vw, 42px); font-weight: 800; margin: 0 0 10px; }
+  .success-panel .check {
+    display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+    background: #22c55e; border-radius: 10px; font-size: 28px; vertical-align: -8px; margin-right: 10px;
+  }
+  .success-panel p { margin: 0; opacity: .92; }
+
+  .api-card { background: #fff; border: 1.5px solid #93b8f8; border-radius: 16px; padding: 18px; max-width: 460px; margin: 0 auto; box-shadow: 0 4px 18px rgba(15,23,42,.08); }
+  .api-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 700; margin-bottom: 14px; }
+  .chip { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #eef2f6; color: #475569; }
+  .chip.green { background: #16a34a; color: #fff; }
+  .chip.green-soft { background: #dcfce7; color: #15803d; }
+  .api-line { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 15px; color: #334155; flex-wrap: wrap; }
+  .api-line .k { color: #64748b; }
+  .api-line .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13.5px; word-break: break-all; }
+  .plus-band { background: #e8f3fd; border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; font-size: 14.5px; color: #0369a1; font-weight: 600; margin: 10px 0; flex-wrap: wrap; gap: 6px; }
+  .icon-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
+  .icon-btn {
+    width: 44px; height: 44px; border-radius: 10px; background: #f1f5f9; color: #475569;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .icon-btn.target { border: 2.5px solid #e11d1d; background: #fff; color: #0b7a5c; font-weight: 800; }
+
+  .acct-row {
+    display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid #e2e8f0;
+    border-radius: 12px; padding: 13px 14px; margin: 10px 0; font-size: 15px; flex-wrap: wrap;
+  }
+  .acct-row .box {
+    width: 24px; height: 24px; border: 2px solid #cbd5e1; border-radius: 6px; flex: none;
+    display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 15px; font-weight: 800;
+  }
+  .acct-row .box.checked { background: #2563eb; border-color: #2563eb; }
+  .acct-row .name { color: #94a3b8; letter-spacing: .1em; }
+  .save-btn { display: block; text-align: center; background: #0b7a5c; color: #fff; font-weight: 700; border-radius: 12px; padding: 14px; margin-top: 16px; font-size: 17px; }
+
+  .setting-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff;
+    border: 1px solid #e2e8f0; border-radius: 12px; padding: 15px 16px; margin: 10px 0; font-size: 16px; flex-wrap: wrap;
+  }
+  .setting-row .val { color: #64748b; }
+  .edit-btn { border: 2.5px solid #e11d1d; border-radius: 9px; padding: 5px 16px; font-weight: 700; color: #16211c; background: #fff; }
+  .device-row .logout { border: 2.5px solid #e11d1d; border-radius: 9px; padding: 5px 14px; font-weight: 700; background: #fff; }
+  .device-row .keep { color: #0b7a5c; font-weight: 700; }
+
+  .danger-repeat { color: #c81e1e; font-weight: 800; font-size: clamp(19px, 4.4vw, 24px); line-height: 1.5; margin: 12px 0; }
+  .refund-mock { padding: 26px 22px 30px; background: #fff; text-align: center; }
+  .refund-mock h4 { font-size: 22px; margin: 0 0 8px; }
+  .refund-mock .sub { color: #6b7280; font-size: 15px; margin: 0 0 18px; }
+
+  footer { text-align: center; color: #52645a; padding: 10px 20px 30px; font-size: 16px; }
+  footer .qq { color: #0b7a5c; font-weight: 700; }
+  footer a { display: inline-block; padding: 10px 8px; min-height: 40px; }
+
+  .bottom-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: rgba(255,255,255,.96); border-top: 1px solid #dfe7e0;
+    padding: 10px 16px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    display: flex; align-items: center; justify-content: center; gap: 12px; font-weight: 700; font-size: 16px;
+  }
+  .bottom-bar .qq { color: #0b7a5c; font-variant-numeric: tabular-nums; }
+  .bottom-bar button {
+    min-height: 40px; padding: 6px 20px; border: none; border-radius: 999px; background: #0b7a5c; color: #fff;
+    font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    transform: translateX(-50%) translateY(16px); background: #16211c; color: #fff; padding: 11px 22px;
+    border-radius: 999px; font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 60;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 26px 14px 4px; }
+    .card { padding: 24px 18px; border-radius: 16px; }
+    .warn { padding: 18px; }
+    .nav-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .nav-grid a { padding: 14px; font-size: 16px; }
+    .btn { font-size: 18px; padding: 13px 20px; }
+    .sheet { margin: 18px 8px 0; padding: 22px 16px 26px; }
+    .panel { padding: 24px 16px 28px; }
+    .tabs span { font-size: 13px; padding: 8px 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .toast { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>ChatGPT 图文登录教程</h1>
+  <p class="service">客服 QQ：<span class="qq">1605572595</span>
+    <button class="copy-btn" type="button" data-copy-qq>复制 QQ</button>
+  </p>
+
+  <div class="cta-row">
+    <a class="btn btn-green" href="https://chatgpt.com" target="_blank" rel="noopener">打开 ChatGPT 官网 <span aria-hidden="true">↗</span></a>
+    <a class="btn btn-light" href="#steps">查看登录步骤 <span aria-hidden="true">↓</span></a>
+  </div>
+
+  <div class="warn" role="alert">
+    <p><span class="x">✕</span>不要修改邮箱</p>
+    <p><span class="x">✕</span>不要修改密码</p>
+    <p><span class="x">✕</span>不要修改 2FA</p>
+    <p>需要修改请联系客服，客服 QQ：<span class="qq">1605572595</span>。自行修改不质保。</p>
+  </div>
+
+  <section class="card" aria-labelledby="h-delivery">
+    <h2 id="h-delivery">先看发货信息</h2>
+    <p>卡密从左到右依次为：<strong>账号 → 密码 → 2FA 密钥</strong>。</p>
+    <figure class="mock" style="margin-left:0;margin-right:0;max-width:none">
+      <div class="tool-mock" style="background:#fbfcfa">
+        <p class="code-label" style="font-weight:700;color:#16211c;font-size:15px">卡密信息 <span class="chip" style="background:#fff1e6;color:#ea580c">已发货 1/1</span></p>
+        <div style="display:grid;grid-template-columns:1.25fr auto .85fr auto 1.1fr;gap:6px;text-align:center;color:#e11d1d;font-size:14px;font-weight:600;margin-bottom:6px;align-items:end">
+          <span>账号</span><span></span><span>密码</span><span></span><span>2fa密钥</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1.25fr auto .85fr auto 1.1fr;gap:6px;align-items:center">
+          <span class="key-field red-box" style="margin:0;text-align:center;padding:10px 4px;white-space:nowrap;overflow:hidden;font-size:13px">••••••••••</span>
+          <span style="text-align:center;color:#94a3b8">---</span>
+          <span class="key-field red-box" style="margin:0;text-align:center;padding:10px 4px;white-space:nowrap;overflow:hidden;font-size:13px">••••••</span>
+          <span style="text-align:center;color:#94a3b8">---</span>
+          <span class="key-field red-box" style="margin:0;text-align:center;padding:10px 4px;white-space:nowrap;overflow:hidden;font-size:13px">••••••••</span>
+        </div>
+      </div>
+    </figure>
+    <div class="format-box">账号---密码---2fa密钥</div>
+  </section>
+
+  <nav class="nav-grid" aria-label="教程目录">
+    <a href="#login">1. 登录账号</a>
+    <a href="#code">2. 获取验证码</a>
+    <a href="#codex">3. Codex 登录</a>
+    <a href="#multi">4. 多账户登录</a>
+    <a href="#rebind">5. 邮箱换绑</a>
+    <a href="#device-limit">6. 设备限制</a>
+    <a href="#remove-device">7. 移除设备</a>
+  </nav>
+
+  <section class="card" id="steps" aria-labelledby="login">
+    <h2 id="login">输入邮箱和密码</h2>
+    <ol>
+      <li>打开 ChatGPT 官网，点击“登录”。</li>
+      <li>在<strong>邮箱输入框</strong>填写发货账号，点击“继续”。</li>
+      <li>填写发货密码，点击“继续”。</li>
+    </ol>
+    <figure class="mock">
+      <div style="background:#9a9a9a;padding-top:4px">
+        <div class="sheet">
+          <div class="grab"></div>
+          <h4>登录或注册</h4>
+          <p class="sub">你将获得更加智能的回复并能上传文件、图片等内容。</p>
+          <div class="cross-wrap">
+            <span class="pill-btn">使用 Google 账户继续</span>
+            <span class="pill-btn">使用 Apple 账户继续</span>
+          </div>
+          <span class="highlight-tag">不是 Google 或 Apple 账户</span>
+          <span class="pill-btn">使用电话号码继续</span>
+          <div class="or-line">或</div>
+          <div class="field focus red-box">发货账号邮箱</div>
+          <span class="pill-btn black">继续</span>
+        </div>
+      </div>
+      <figcaption>在此处使用账号登录</figcaption>
+    </figure>
+  </section>
+
+  <section class="card" aria-labelledby="h-email-code">
+    <h2 id="h-email-code">登录时提示邮箱验证码</h2>
+    <p>登录网页版或手机端时，如果提示输入邮箱验证码，点击<strong>“使用密码登录 / 使用密码继续”</strong>，填写账号密码。</p>
+    <figure class="mock">
+      <div class="panel">
+        <div class="inner">
+          <h4>检查你的收件箱</h4>
+          <p class="sub">输入我们刚刚向你的邮箱发送的验证码</p>
+          <div class="field"><span class="ph">验证码</span></div>
+          <span class="pill-btn black">继续</span>
+          <p class="resend">重新发送电子邮件</p>
+          <div class="or-line">或</div>
+          <span class="pill-btn red-box" style="font-weight:700">使用密码继续</span>
+          <p class="tap-hint">↑ 点这里，用密码登录</p>
+          <p class="terms">使用条款　|　隐私政策</p>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="card" id="code" aria-labelledby="h-code">
+    <h2 id="h-code">获取六位验证码</h2>
+    <ol>
+      <li>复制发货信息中的<strong>2FA 密钥</strong>（不是账号或密码）。</li>
+      <li>打开 <a href="https://2fa.fun/" target="_blank" rel="noopener">2fa.fun ↗</a>，输入 <strong>2FA 密钥</strong>，点击<strong>“获取验证码”</strong>。</li>
+      <li>复制当前<strong>六位数字验证码</strong>，返回 ChatGPT 输入并继续。验证码会定时刷新，拿到后尽快输入。</li>
+    </ol>
+    <figure class="mock">
+      <div class="tool-mock">
+        <h4>在线2FA验证工具</h4>
+        <p class="tool-sub">2FA双重验证 / 二步验证码获取工具</p>
+        <div class="key-field red-box">在此粘贴 2FA 密钥（示例：••••••••••••••••）</div>
+        <span class="get-code">🔑 获取验证码</span>
+        <p class="code-label">验证码</p>
+        <div class="code-row">
+          <span class="code-result red-box">123456 <span class="copy-tag">复制</span></span>
+          <span class="code-timer">◷ 21 秒后刷新</span>
+        </div>
+      </div>
+      <figcaption style="color:#52645a;font-size:15px;font-weight:500">上图为示意，六位数字以你页面显示的为准</figcaption>
+    </figure>
+  </section>
+
+  <section class="card" id="codex" aria-labelledby="h-codex">
+    <h2 id="h-codex">Codex 登录教程（cockpit tools版）</h2>
+    <p>其他方式或版本请自行摸索。<span class="red">不要使用其他 API 工具或者反代，如 sub2api，封号不质保。</span></p>
+
+    <h3>1. 下载 Cockpit Tools</h3>
+    <p class="dl-links">
+      <a href="https://github.com/jlcodes99/cockpit-tools/releases/download/v1.4.0/Cockpit.Tools_1.4.0_x64-setup.exe" target="_blank" rel="noopener">Windows 下载：Cockpit Tools 1.4.0 ↗</a><br />
+      <a href="https://github.com/jlcodes99/cockpit-tools/releases" target="_blank" rel="noopener">其他版本下载 ↗</a>
+    </p>
+
+    <h3>2. 复制授权链接到浏览器</h3>
+    <p>安装并打开 Cockpit Tools，点击右上角“＋”，选择“OAuth 授权” → “浏览器授权”。复制授权链接，粘贴到浏览器或无痕窗口打开。<strong>保持 Cockpit Tools 授权窗口开启。</strong></p>
+    <figure class="mock">
+      <div class="cockpit">
+        <div class="window">
+          <div class="win-title">添加 Codex 账号 <span aria-hidden="true">✕</span></div>
+          <div class="tabs">
+            <span>官方登录</span><span class="on">OAuth 授权</span><span>Token / JSON</span><span>API Key</span><span>导入</span>
+          </div>
+          <p style="color:#475569;font-size:15px;margin:16px 0 4px">点击下方按钮，在浏览器中完成 OpenAI 账号 OAuth 授权。</p>
+          <div class="tabs" style="margin-top:10px">
+            <span class="on">浏览器授权</span><span>设备授权</span>
+          </div>
+          <p class="code-label" style="margin-top:16px"><span class="step-badge">1</span>复制链接</p>
+          <div class="auth-link-row">
+            <span class="auth-link">https://chatgpt.com/codex/desktop-auth?authorize_url=…</span>
+            <span class="copy-icon red-box" aria-hidden="true">⧉</span>
+          </div>
+          <p class="code-label"><span class="step-badge">2</span>到浏览器 / 无痕浏览器打开登录</p>
+          <span class="pill-btn blue">在浏览器中打开</span>
+          <p class="tap-hint">复制链接后到浏览器打开登录，不要关闭这个页面</p>
+        </div>
+      </div>
+    </figure>
+
+    <h3>3. 登录账号</h3>
+    <p>在浏览器页面输入账号邮箱，点击“继续”，按提示填写密码和验证码，完成授权。</p>
+    <figure class="mock">
+      <div class="panel">
+        <div class="inner">
+          <h4>登录或注册</h4>
+          <p class="sub">你将获得更加智能的回复并能上传文件、图片等内容。</p>
+          <div class="field"><span class="ph">电子邮箱地址</span></div>
+          <span class="pill-btn black">继续</span>
+          <div class="or-line">或</div>
+          <span class="pill-btn">使用 Google 账户继续</span>
+          <span class="pill-btn">使用 Apple 账户继续</span>
+          <span class="pill-btn">使用 Microsoft 账户继续</span>
+          <span class="pill-btn">使用电话号码继续</span>
+        </div>
+      </div>
+    </figure>
+    <div class="note-yellow">如果登录 Codex 桌面端（网页版或者手机端可以点击用密码登录）需要邮箱验证，请先联系客服索要验证码，客服 QQ：1605572595。若客服无法提供，请先征得客服同意，再按下方教程换绑邮箱。未经客服同意不要自行换绑，自行换绑不质保。</div>
+    <figure class="mock">
+      <div class="panel">
+        <div class="inner">
+          <h4>检查你的收件箱</h4>
+          <p class="sub">输入我们刚刚向你的邮箱发送的验证码</p>
+          <div class="field focus"><span class="ph">验证码</span></div>
+          <span class="pill-btn black">继续</span>
+          <p class="resend">重新发送电子邮件</p>
+          <span class="pill-btn">取消</span>
+        </div>
+      </div>
+      <figcaption style="color:#52645a;font-size:15px;font-weight:500">出现这个页面时，先联系客服，不要自己乱试</figcaption>
+    </figure>
+
+    <h3>4. 授权成功后返回 Cockpit Tools</h3>
+    <p>页面显示“授权成功”后，返回 Cockpit Tools，等待账号添加完成。</p>
+    <div class="success-panel">
+      <p class="big"><span class="check">✓</span>授权成功</p>
+      <p>您可以关闭此窗口并返回应用</p>
+    </div>
+
+    <h3>5. 启动 Codex</h3>
+    <p>点击下图红框中的启动按钮，打开 Codex；如提示未配置启动路径，按软件提示设置后重试。</p>
+    <figure class="mock">
+      <div class="cockpit">
+        <div class="api-card">
+          <div class="api-head">API 服务 <span class="chip">实例网关</span><span class="chip green">当前</span><span class="chip green-soft">运行中</span></div>
+          <div class="api-line"><span class="k">代理</span><span class="mono">http://localhost:54381/v1</span></div>
+          <div class="api-line"><span class="k">密钥</span><span class="mono">agt_codex_••••••••••</span></div>
+          <div class="api-line"><span class="k">OAuth 绑定</span><span>未绑定</span></div>
+          <div class="plus-band"><span>PLUS</span><span>账号状态：全部可用</span></div>
+          <div class="api-line"><span class="k">监听范围</span><span>仅本机</span></div>
+          <div class="icon-row">
+            <span class="icon-btn" aria-hidden="true">▣</span>
+            <span class="icon-btn" aria-hidden="true">&gt;_</span>
+            <span class="icon-btn" aria-hidden="true">☰</span>
+            <span class="icon-btn" aria-hidden="true">↗</span>
+            <span class="icon-btn" aria-hidden="true">↻</span>
+            <span class="icon-btn target" aria-hidden="true">▶</span>
+            <span class="icon-btn" aria-hidden="true">⏻</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>点红框里的 ▶ 启动按钮</figcaption>
+    </figure>
+  </section>
+
+  <section class="card" id="multi" aria-labelledby="h-multi">
+    <h2 id="h-multi">多账户登录教程</h2>
+    <p>先按上方“Codex 登录教程（cockpit tools版）”，将两个或以上的账号添加到 Cockpit Tools。</p>
+
+    <h3>1. 点击 API 服务的“＋”号</h3>
+    <p>在 API 服务卡片中，点击下图红框中的添加按钮。</p>
+    <figure class="mock">
+      <div class="cockpit">
+        <div class="api-card">
+          <div class="api-head">API 服务 <span class="chip green">当前</span><span class="chip green-soft">运行中</span></div>
+          <div class="plus-band"><span>PLUS (2)</span><span>账号状态：全部可用 2</span></div>
+          <div class="icon-row" style="justify-content:flex-start">
+            <span class="icon-btn target" aria-hidden="true">＋</span>
+            <span class="icon-btn" aria-hidden="true">&gt;_</span>
+            <span class="icon-btn" aria-hidden="true">☰</span>
+            <span class="icon-btn" aria-hidden="true">▶</span>
+            <span class="icon-btn" aria-hidden="true">⏻</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>点红框里的 ＋ 添加按钮</figcaption>
+    </figure>
+
+    <h3>2. 选择账号，保存集合</h3>
+    <p>勾选要添加的账号，再点击<strong>“保存集合”</strong>。</p>
+    <figure class="mock">
+      <div class="cockpit">
+        <div class="window">
+          <div class="win-title">添加至 API 服务 <span aria-hidden="true">✕</span></div>
+          <p class="code-label" style="font-weight:700;color:#16211c">集合成员</p>
+          <div class="acct-row"><span class="box"></span><span class="name">账号一 ••••••••</span><span class="chip">PLUS</span></div>
+          <div class="acct-row"><span class="box checked">✓</span><span class="name">账号二 ••••••••</span><span class="chip">PLUS</span></div>
+          <div class="acct-row"><span class="box checked">✓</span><span class="name">账号三 ••••••••</span><span class="chip">PLUS</span></div>
+          <span class="save-btn">保存集合</span>
+        </div>
+      </div>
+    </figure>
+
+    <h3>3. 启动 API 服务，打开 Codex</h3>
+    <p>点击 API 服务卡片中的<strong>启动按钮</strong>。</p>
+    <p>在弹出的窗口中点击<strong>“启动 API 服务”</strong>；第一次使用时，点击<strong>“启用 API 服务并切号”</strong>。随后软件会自动打开 Codex。</p>
+  </section>
+
+  <section class="card" id="rebind" aria-labelledby="h-rebind">
+    <h2 id="h-rebind">邮箱换绑教程</h2>
+    <p class="red">换绑前必须征得客服同意（客服 QQ：1605572595），自行换绑不质保。</p>
+    <ol>
+      <li>登录 ChatGPT 网页版，打开<strong>设置 → 账户</strong>。</li>
+      <li>找到<strong>“电子邮箱”</strong>，点击右侧编辑按钮，按页面提示输入新邮箱并完成验证。</li>
+      <li>部分账号可能需要等待 <strong>24 小时</strong>冷却后才能换绑，以页面提示为准。这是平台的安全限制，需等待冷却结束。</li>
+    </ol>
+    <figure class="mock">
+      <div class="tool-mock" style="background:#fbfcfa">
+        <p class="code-label" style="font-weight:700;color:#16211c;font-size:16px">设置 → 账户</p>
+        <div class="setting-row"><span>电子邮箱</span><span class="val">当前邮箱 ••••••</span><span class="edit-btn">编辑</span></div>
+        <div class="setting-row"><span>密码</span><span class="val">••••••••</span></div>
+      </div>
+      <figcaption>点“电子邮箱”右侧的编辑按钮</figcaption>
+    </figure>
+  </section>
+
+  <section class="card" id="device-limit" aria-labelledby="h-device-limit">
+    <h2 id="h-device-limit">提示“设备数量已达上限”</h2>
+    <p><strong>使用 cockpit tools 等切号器，或者无痕模式，或者换个浏览器重新登录。</strong></p>
+    <p class="danger-repeat">不要点击“取消订阅并提交退款申请”！！！</p>
+    <p class="danger-repeat">不要点击“取消订阅并提交退款申请”！！！</p>
+    <p class="danger-repeat">不要点击“取消订阅并提交退款申请”！！！</p>
+    <p class="red">误点不质保。</p>
+    <figure class="mock">
+      <div class="refund-mock">
+        <h4>设备数量已达上限</h4>
+        <p class="sub">请移除其他设备，或换个浏览器重新登录</p>
+        <div class="cross-wrap">
+          <span class="pill-btn red-box" style="color:#c81e1e;font-weight:700">取消订阅并提交退款申请</span>
+        </div>
+        <span class="highlight-tag">这个按钮不要点</span>
+      </div>
+    </figure>
+  </section>
+
+  <section class="card" id="remove-device" aria-labelledby="h-remove">
+    <h2 id="h-remove">移除其他设备</h2>
+    <ol>
+      <li>登录后点击<strong>头像 → 设置 → 账户安全与登录</strong>（或“安全”）。</li>
+      <li>点击<strong>“查看当前登录的设备”</strong>或<strong>“活动会话”</strong>。</li>
+      <li>找到要移除的设备，点击<strong>“退出登录”</strong>并确认；若显示“退出并移除”，确认即可。保留自己的“当前会话”。</li>
+    </ol>
+    <figure class="mock">
+      <div class="tool-mock" style="background:#fbfcfa">
+        <p class="code-label" style="font-weight:700;color:#16211c;font-size:16px">当前登录的设备</p>
+        <div class="setting-row device-row"><span>这台设备（当前会话）</span><span class="keep">保留</span></div>
+        <div class="setting-row device-row"><span>其他设备</span><span class="logout">退出登录</span></div>
+        <div class="setting-row device-row"><span>其他设备</span><span class="logout">退出登录</span></div>
+      </div>
+      <figcaption>只退出其他设备，保留当前会话</figcaption>
+    </figure>
+  </section>
+
+  <footer>
+    <p>登录遇到问题，联系客服 QQ：<span class="qq">1605572595</span></p>
+    <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">回到顶部 ↑</a>
+  </footer>
+</main>
+
+<div class="bottom-bar">
+  <span>客服 QQ：<span class="qq">1605572595</span></span>
+  <button type="button" data-copy-qq>复制</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite">客服 QQ 已复制</div>
+
+<script>
+  (function () {
+    var toast = document.getElementById('toast');
+    var timer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+    }
+    function copyQQ() {
+      var qq = '1605572595';
+      function done() { showToast('客服 QQ 已复制：' + qq); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = qq;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch (e) { showToast('客服 QQ：' + qq); }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(qq).then(done, fallback);
+      } else { fallback(); }
+    }
+    var btns = document.querySelectorAll('[data-copy-qq]');
+    for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', copyQQ);
+  })();
+</script>
+</body>
+</html>
