@@ -245,6 +245,23 @@
     .toast { transition: none; }
   }
 </style>
+
+<style>
+@media screen{
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #2580ed!important;outline-offset:3px;box-shadow:0 0 0 3px white!important}
+:where(button,a,label,select){touch-action:manipulation}
+:where(h2,h3,[id]):target{scroll-margin-top:88px}
+@media(max-width:680px){
+body input:not([type=range],[type=checkbox],[type=radio],[type=file],[type=color]),body textarea,body select{font-size:16px!important}
+:where(button,select,input[type=search]){min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+html,body{scroll-behavior:auto!important}
+*,*::before,*::after{transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+}
+</style>
+
 </head>
 <body>
 <main class="wrap">
