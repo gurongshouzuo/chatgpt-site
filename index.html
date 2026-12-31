@@ -672,6 +672,17 @@ body:not(#lg-a):not(#lg-b) *:not(code):not(pre):not(kbd):not(.mono):not(svg):not
 
 body:not(#lg-a):not(#lg-b) :is(.card,.mock){background:linear-gradient(145deg,rgba(46,32,68,.94),rgba(34,24,52,.92))!important}
 body:not(#lg-a):not(#lg-b) :is(p,li){color:#FFF4F7!important}
+/* 对比度修复 chatgpt：发货信息卡内 mock/提示与底部 QQ 条深玻璃底白字 */
+body:not(#lg-a):not(#lg-b) :is(.mock,.refund-mock,.tool-mock,.note-yellow){background:linear-gradient(145deg,rgba(52,34,78,.92),rgba(28,18,46,.92))!important;border:1px solid var(--lg-line)!important;color:#FFF7F9!important}
+body:not(#lg-a):not(#lg-b) :is(.mock,.refund-mock,.tool-mock,.note-yellow) *{color:#FFF0F3!important}
+body:not(#lg-a):not(#lg-b) .note-yellow{background:linear-gradient(145deg,rgba(96,64,24,.88),rgba(52,34,20,.92))!important;border-color:rgba(255,205,130,.55)!important;color:#FFEFD2!important}
+body:not(#lg-a):not(#lg-b) .note-yellow *{color:#FFEFD2!important}
+body:not(#lg-a):not(#lg-b) .bottom-bar{background:linear-gradient(120deg,rgba(52,34,78,.94),rgba(28,18,46,.94))!important;border:1px solid var(--lg-line)!important;color:#FFF7F9!important;box-shadow:var(--lg-shadow)!important}
+body:not(#lg-a):not(#lg-b) .bottom-bar *{color:#FFF7F9!important}
+body:not(#lg-a):not(#lg-b) .bottom-bar :is(button,.copy-btn){background:linear-gradient(100deg,#F09BB0,#C86DD7 55%,#7B6DFF)!important;color:#FFF7F9!important;border-color:rgba(255,255,255,.45)!important}body:not(#lg-a):not(#lg-b) :is(.mock,.refund-mock,.tool-mock,.bottom-bar){background-color:#241735!important}
+body:not(#lg-a):not(#lg-b) .note-yellow{background-color:#3A2A14!important}
+
+
 </style>
 </head>
 <body data-site="chatgpt" class="glass unified light">
