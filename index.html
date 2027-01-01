@@ -750,6 +750,35 @@ html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) .nav-grid 
 html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(.format-box,.tool-mock,.paper) *,
 html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) .nav-grid a *{color:#241735!important}
 }
+
+/* 巡检修复 2027-01-01：按钮竖排/重叠/强调色统一 */
+@media screen{
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(button,.btn,.chip,.tab,.pill-btn,.ghostbtn,.hbtn,.sbtn,.bbtn,.mbtn,.home-link,.btn-auth,.btn-publish-top,#uniToggle,#viewSwitch){
+ white-space:nowrap!important;word-break:keep-all!important;flex-shrink:0!important;min-width:max-content!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(.brand,.brand-name,.brand-sub,.tag){white-space:nowrap!important;flex-shrink:0!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) .topbar .wrap,html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) header .wrap{flex-wrap:wrap!important;gap:8px!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(.auth-area,#authArea,#authSlot){flex-shrink:0!important;white-space:nowrap!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) img[src=""],html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) img:not([src]){display:none!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(.au-start,.btn-gold,.btn.gold,.hbtn.gold,.sbtn.gold,.bbtn.gold,.mbtn.gold,.btn-publish-top,.btn-primary,.primary-btn){
+ background:linear-gradient(100deg,#E88BB0,#C86DD7 55%,#7B6DFF)!important;color:#fff!important;border-color:rgba(255,240,243,.35)!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) .cats button{font-size:15px!important;color:#FFF7F9!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) .cats button small,html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) .cats button span{font-size:12.5px!important;color:#E4D6EA!important;opacity:1!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) video{background:radial-gradient(circle at 35% 30%,#4A2E6B,#1D1229 70%)!important}
+}
+
+/* 巡检修复2 */
+@media screen{
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(button,.btn,.chip,.tab,.hbtn,.sbtn,.bbtn,.mbtn){flex:0 0 auto!important;width:auto!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(.chips,.cats,.tabs,.cat-bar,.sort-tabs,.type-tabs,.modes){flex-wrap:wrap!important;overflow:visible!important;height:auto!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(.fab,.btn-main){background:linear-gradient(100deg,#E88BB0,#C86DD7 55%,#7B6DFF)!important;color:#fff!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) .au-sub-art{display:none!important}
+}
+
+@media screen{html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(.chip,.tab){padding:8px 14px!important;gap:6px!important;align-items:center!important;justify-content:center!important}html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) .fab{background:linear-gradient(100deg,#E88BB0,#C86DD7 55%,#7B6DFF)!important;color:#fff!important}}
+
+@media screen{html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) .quick>span,html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) .chip .n{background:transparent!important;color:#E4D6EA!important}}
+
+@media screen{html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) .go>button{flex:1 1 0!important}html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) #fabPublish{background:linear-gradient(100deg,#E88BB0,#C86DD7 55%,#7B6DFF)!important;color:#fff!important}}
 </style>
 </head>
 <body data-site="chatgpt" class="glass unified light">
